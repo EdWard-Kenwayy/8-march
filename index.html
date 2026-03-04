@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ифтар шақыру</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        overflow: hidden;
+        color: white;
+      }
+
+      h1 {
+        font-size: 40px;
+        margin-bottom: 30px;
+        animation: fadeIn 2s ease-in-out;
+      }
+
+      button {
+        padding: 15px 35px;
+        font-size: 20px;
+        border: none;
+        border-radius: 15px;
+        background: linear-gradient(to right, #ff758c, #ff7eb3);
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+      }
+
+      .envelope {
+        position: fixed;
+        bottom: -200px;
+        font-size: 80px;
+        transition: 2s ease;
+      }
+
+      .letter {
+        display: none;
+        position: fixed;
+        background: white;
+        color: #333;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+        text-align: center;
+        animation: fadeIn 1.5s ease-in-out;
+        max-width: 350px;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>🌙 Құрметті арулар! 🌙</h1>
+    <button onclick="showInvite()">Ашу ✉️</button>
+
+    <div class="envelope" id="env">✉️</div>
+
+    <div class="letter" id="letter">
+      <h2>✨ Ифтар дастарханы ✨</h2>
+      <p>Сіздерді қасиетті Рамазан айындағы</p>
+      <p><b>Ифтар кешіне шақырамыз!</b></p>
+      <p><b>Мекен-жайы:</b> Тәукехан 88/1</p>
+      <p>Уақыты шай уақытында ауызша айтылады 🤍</p>
+      <p>Дастарханымыз берекелі болсын 🤲</p>
+      <p><b>Ізгі тілекпен, 10Ә сыныбы 🤍</b></p>
+    </div>
+
+    <script>
+      function showInvite() {
+        const env = document.getElementById("env");
+        const letter = document.getElementById("letter");
+
+        env.style.bottom = "50%";
+        env.style.left = "50%";
+        env.style.transform = "translate(-50%, -50%)";
+
+        setTimeout(() => {
+          env.style.display = "none";
+          letter.style.display = "block";
+        }, 2000);
+      }
+    </script>
+  </body>
+</html>
